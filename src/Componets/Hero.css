@@ -1,0 +1,109 @@
+.hero {
+  position: relative;
+  height: 80vh;
+  overflow: hidden;
+}
+
+/* 🔹 Smoothly fading background images */
+.hero::before,
+.hero::after,
+.hero .overlay::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  animation: fadeSlide 18s infinite;
+  opacity: 0;
+  z-index: -2;
+  transition: opacity 2s ease-in-out;
+}
+
+/* 🔹 Each image has its own timing */
+.hero::before {
+  background-image: url("../Assets/hero.jpg");
+  animation-delay: 0s;
+}
+
+.hero::after {
+  background-image: url("../Assets/ortho.jpg");
+  animation-delay: 6s;
+}
+
+.hero .overlay::before {
+  background-image: url("../Assets/lab.jpg");
+  animation-delay: 12s;
+}
+
+/* 🔹 Keyframes for smooth fade effect */
+@keyframes fadeSlide {
+  0% {
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  30% {
+    opacity: 1;
+  }
+  40% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* 🔹 Semi-transparent overlay for readability */
+.overlay {
+  background: rgba(0, 0, 0, 0.4);
+  height: 100%;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 🔹 Text styling */
+.hero-text {
+  color: white;
+  text-align: center;
+}
+
+.hero-text h1 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+/* 🔹 Moving text box */
+.moving-box {
+  background-color: #1f4e79;
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border-radius: 10px;
+  width: 420px;
+  overflow: hidden;
+  white-space: nowrap;
+  position: relative;
+}
+
+/* 🔹 Text that walks from right → left and restarts */
+.moving-text {
+  display: inline-block;
+  font-size: 1.2rem;
+  animation: scrollLeft 8s linear infinite;
+}
+
+@keyframes scrollLeft {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+.hero-text p {
+  margin-top: 1rem;
+  font-size: 1.2rem;
+}

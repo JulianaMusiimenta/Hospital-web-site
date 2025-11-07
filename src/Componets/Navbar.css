@@ -1,0 +1,52 @@
+/* Reset default spacing */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Navbar container */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  background-color: #004080; /* navy blue */
+  color: white;
+  height: 70px; /* Controls navbar height */
+}
+
+/* Logo image */
+.logo img {
+  height: 50px;     /* Sets consistent logo height */
+  width: auto;
+  background-color: white; /* Optional: helps logo stand out */
+  padding: 4px;     /* Optional */
+  border-radius: 4px; /* Optional */
+  display: block;
+}
+
+/* Navigation links */
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+
+/* Individual link styling */
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.nav-links a:hover {
+  text-decoration: underline;
+}
+.logo h1 {
+  font-size: 1.5rem;
+  color: #fff; /* adjust as needed */
+  margin: 0;
+}
+
+
